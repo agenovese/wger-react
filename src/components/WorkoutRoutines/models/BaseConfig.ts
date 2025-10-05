@@ -27,7 +27,27 @@ export const OPERATION_REPLACE = 'r';
 export const OPERATION_ADD = '+';
 export const OPERATION_SUBSTRACT = '-';
 
-export const REQUIREMENTS_VALUES = ["weight", "repetitions", "rir", "rest"] as const;
+export const REQUIREMENTS_VALUES = [
+    "weight",
+    "max_weight",
+    "repetitions",
+    "max_repetitions",
+    "rir",
+    "max_rir",
+    "rest",
+    "max_rest"
+] as const;
+
+export const REQUIREMENTS_VALUES_SELECT = [
+    { value: 'weight', label: 'Minimum Weight' },
+    { value: 'max_weight', label: 'Maximum Weight' },
+    { value: 'repetitions', label: 'Minimum Repetitions' },
+    { value: 'max_repetitions', label: 'Maximum Repetitions' },
+    { value: 'rir', label: 'Minimum RiR' },
+    { value: 'max_rir', label: 'Maximum RiR' },
+    { value: 'rest', label: 'Minimum Rest' },
+    { value: 'max_rest', label: 'Maximum Rest' },
+];
 
 export type OperationType = "+" | "-" | "r";
 export type StepType = "abs" | "percent";

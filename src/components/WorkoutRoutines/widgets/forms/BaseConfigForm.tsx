@@ -10,6 +10,7 @@ import {
     BaseConfig,
     OPERATION_REPLACE,
     REQUIREMENTS_VALUES,
+    REQUIREMENTS_VALUES_SELECT,
     RequirementsType,
     RIR_VALUES_SELECT
 } from "components/WorkoutRoutines/models/BaseConfig";
@@ -275,17 +276,17 @@ export const ConfigDetailsRequirementsField = (props: {
             open={Boolean(anchorEl)}
             onClose={() => setAnchorEl(null)}
         >
-            {...REQUIREMENTS_VALUES.map((e, index) => <MenuItem
+            {...REQUIREMENTS_VALUES_SELECT.map((option, index) => <MenuItem
                 key={index}
-                onClick={() => handleSelection(e as unknown as RequirementsType)}>
+                onClick={() => handleSelection(option.value as unknown as RequirementsType)}>
                 <ListItemIcon>
-                    {selectedElements.includes(e as unknown as RequirementsType)
+                    {selectedElements.includes(option.value as unknown as RequirementsType)
                         ? <CheckBoxIcon fontSize="small" />
                         : <CheckBoxOutlineBlank fontSize="small" />
                     }
                 </ListItemIcon>
                 <ListItemText>
-                    {e}
+                    {option.label}
                 </ListItemText>
             </MenuItem>)}
             <Divider />
